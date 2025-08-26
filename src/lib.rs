@@ -172,8 +172,8 @@ impl<'a> BevyReqwestBuilder<'a> {
         onresponse: OR,
     ) -> Self {
         self.0.observe(
-            |evt: Trigger<ReqwestResponseEvent>, mut commands: Commands| {
-                let entity = evt.target();
+            |evt: On<ReqwestResponseEvent>, mut commands: Commands| {
+                let entity = evt.entity();
                 let evt = evt.event();
                 let data = evt.deserialize_json::<T>();
 
@@ -396,7 +396,7 @@ struct Parts {
     pub(crate) headers: HeaderMap,
 }
 
-#[derive(Clone, Event, Debug)]
+#[derive(Clone, EntityEvent, Debug)]
 /// the resulting data from a finished request is found here
 pub struct ReqwestResponseEvent {
     bytes: bytes::Bytes,
@@ -404,7 +404,7 @@ pub struct ReqwestResponseEvent {
     headers: HeaderMap,
 }
 
-#[derive(Event, Debug)]
+#[derive(EntityEvent, Debug)]
 pub struct ReqwestErrorEvent(pub reqwest::Error);
 
 impl ReqwestResponseEvent {
@@ -449,9 +449,9 @@ impl ReqwestResponseEvent {
 
 #[cfg(feature = "json")]
 pub mod json {
-    use bevy::prelude::Event;
+    use bevy::{ecs::event::EntityEvent};
     use serde::Deserialize;
-    #[derive(Deserialize, Event)]
+    #[derive(Deserialize, EntityEvent)]
     pub struct JsonResponse<T>(pub T);
 }
 

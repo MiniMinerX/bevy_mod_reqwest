@@ -1,8 +1,8 @@
 [package]
 name        = "bevy_mod_reqwest"
 description = "Bevy http client using reqwest, with a focus on simple usage within the bevy runtime"
-version     = "0.19.2"
-edition     = "2021"
+version     = "0.20.0"
+edition     = "2024"
 readme      = "README.md"
 authors     = ["Kristoffer Ödmark <kristoffer.odmark90@gmail.com>"]
 repository  = "https://github.com/TotalKrill/bevy_mod_reqwest.git"
@@ -28,8 +28,8 @@ bytes          = "1.6.0"
 futures-lite   = "2.3.0"
 
 [dependencies.bevy]
-version = "0.16"
-# git = "https://github.com/bevyengine/bevy"
+version = "0.17.0-dev"
+git = "https://github.com/bevyengine/bevy"
 default-features = false
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
